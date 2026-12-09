@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Ocorrências</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        h1 { color: #333; }
+        form { background: #f5f5f5; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; }
+        label { display: block; margin-top: 0.5rem; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 0.5rem; margin-top: 0.25rem; box-sizing: border-box; }
+        button { margin-top: 1rem; padding: 0.5rem 1.5rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+        th { background: #007bff; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .acao-btn { padding: 0.25rem 0.5rem; margin-right: 0.25rem; cursor: pointer; }
+        .btn-editar { background: #ffc107; border: none; border-radius: 3px; }
+        .btn-excluir { background: #dc3545; color: white; border: none; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Gestão de Ocorrências</h1>
+
+    <form id="formOcorrencia">
+        <input type="hidden" id="id">
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" rows="3" required></textarea>
+
+        <label for="categoria">Categoria:</label>
+        <input type="text" id="categoria" required>
+
+        <label for="endereco">Endereço:</label>
+        <input type="text" id="endereco" required>
+
+        <label for="status">Status:</label>
+        <select id="status">
+            <option value="aberta">Aberta</option>
+            <option value="andamento">Em Andamento</option>
+            <option value="resolvida">Resolvida</option>
+            <option value="cancelada">Cancelada</option>
+        </select>
+
+        <button type="submit" id="btnEnviar">Cadastrar</button>
+        <button type="button" id="btnCancelar" style="display:none; background:#6c757d;">Cancelar</button>
+    </form>
+
+    <h2>Ocorrências Cadastradas</h2>
+    <p id="mensagemErro" role="alert" style="color:#b02a37;"></p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Endereço</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaOcorrencias"></tbody>
+    </table>
+
+    <script>
+        const API_URL = '/api/ocorrencias';
+
+        // Carregar ocorrências ao iniciar
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarOcorrencias();
+        });
+
+        document.getElementById('formOcorrencia').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('id').value;
+            const dados = {
+                descricao: document.getElementById('descricao').value,
+                categoria: document.getElementById('categoria').value,
+                endereco: document.getElementById('endereco').value,
+                status: document.getElementById('status').value
+            };
+
+            try {
+                if (id) {
+                    // Atualizar
+                    await respostaOuErro(await fetch(`${API_URL}/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(dados)
+                    }));
+                } else {
+                    // Cadastrar
+                    await respostaOuErro(await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(dados)
+                    }));
+                }
+                limparFormulario();
+                carregarOcorrencias();
+            } catch (err) {
+                alert('Erro ao salvar: ' + err.message);
+            }
+        });
+
+        document.getElementById('btnCancelar').addEventListener('click', limparFormulario);
+
+        async function carregarOcorrencias() {
+            try {
+                const resp = await respostaOuErro(await fetch(API_URL));
+                const ocorrencias = await resp.json();
+                const tbody = document.getElementById('tabelaOcorrencias');
+                tbody.innerHTML = '';
+
+                ocorrencias.forEach(o => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${o.id}</td>
+                        <td>${o.descricao}</td>
+                        <td>${o.categoria}</td>
+                        <td>${o.endereco}</td>
+                        <td>${o.status}</td>
+                        <td>
+                            <button class="acao-btn btn-editar" onclick="editarOcorrencia(${o.id})">Editar</button>
+                            <button class="acao-btn btn-excluir" onclick="excluirOcorrencia(${o.id})">Excluir</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                document.getElementById('mensagemErro').textContent = '';
+            } catch (err) {
+                document.getElementById('mensagemErro').textContent = 'Erro ao carregar ocorrências: ' + err.message;
+            }
+        }
+
+        async function editarOcorrencia(id) {
+            try {
+                const resp = await respostaOuErro(await fetch(`${API_URL}/${id}`));
+                const o = await resp.json();
+
+                document.getElementById('id').value = o.id;
+                document.getElementById('descricao').value = o.descricao;
+                document.getElementById('categoria').value = o.categoria;
+                document.getElementById('endereco').value = o.endereco;
+                document.getElementById('status').value = o.status;
+
+                document.getElementById('btnEnviar').textContent = 'Atualizar';
+                document.getElementById('btnCancelar').style.display = 'inline';
+            } catch (err) {
+                alert('Erro ao carregar ocorrência: ' + err.message);
+            }
+        }
+
+        async function excluirOcorrencia(id) {
+            if (!confirm('Tem certeza que deseja excluir?')) return;
+            try {
+                await respostaOuErro(await fetch(`${API_URL}/${id}`, { method: 'DELETE' }));
+                carregarOcorrencias();
+            } catch (err) {
+                alert('Erro ao excluir ocorrência: ' + err.message);
+            }
+        }
+
+        async function respostaOuErro(resp) {
+            if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status}: ${await resp.text()}`);
+            }
+            return resp;
+        }
+
+        function limparFormulario() {
+            document.getElementById('formOcorrencia').reset();
+            document.getElementById('id').value = '';
+            document.getElementById('btnEnviar').textContent = 'Cadastrar';
+            document.getElementById('btnCancelar').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
