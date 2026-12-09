@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanecaoSemApagao | Área do Usuário</title>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <h1>CanecaoSemApagao</h1>
+
+        <nav class="navegacao">
+            <a href="index-teste.html">Início</a>
+            <a href="login.html">Sair</a>
+        </nav>
+    </header>
+
+    <main class="painel-usuario">
+
+        <section class="boas-vindas">
+            <h2>Área do usuário</h2>
+            <p>
+                Registre problemas urbanos e acompanhe
+                as ocorrências cadastradas.
+            </p>
+        </section>
+
+        <section class="formulario-ocorrencia">
+
+            <h2>Registrar ocorrência</h2>
+
+            <form id="formOcorrencia">
+
+                <input type="hidden" id="id">
+
+                <div class="campo">
+                    <label for="descricao">Descrição do problema:</label>
+                    <textarea
+                        id="descricao"
+                        rows="4"
+                        placeholder="Descreva o problema encontrado..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoria:</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Iluminação pública">Iluminação pública</option>
+                        <option value="Buracos nas ruas">Buracos nas ruas</option>
+                        <option value="Falta de água">Falta de água</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="endereco">Endereço:</label>
+                    <input
+                        type="text"
+                        id="endereco"
+                        placeholder="Informe o local do problema"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="status">Status:</label>
+                    <select id="status">
+                        <option value="aberta">Aberta</option>
+                        <option value="andamento">Em andamento</option>
+                        <option value="resolvida">Resolvida</option>
+                        <option value="cancelada">Cancelada</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="btnEnviar">
+                    Cadastrar ocorrência
+                </button>
+
+                <button
+                    type="button"
+                    id="btnCancelar"
+                    hidden
+                >
+                    Cancelar edição
+                </button>
+
+            </form>
+
+            <p id="mensagemErro" role="alert"></p>
+            <p id="mensagemSucesso" role="status"></p>
+
+        </section>
+
+        <section class="lista-ocorrencias">
+
+            <h2>Ocorrências cadastradas</h2>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Endereço</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaOcorrencias">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>CanecaoSemApagao — Participação cidadã por uma cidade melhor.</p>
+    </footer>
+
+    <script src="js/ocorrencias.js" defer></script>
+
+</body>
+</html>
