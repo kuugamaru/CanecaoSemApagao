@@ -77,27 +77,3 @@ Classe especializada na comunicação entre a aplicação Java e a fonte de dado
   * `+ cadastrar(ocorrencia) : int` — Recebe um objeto `Ocorrencia`, insere no banco de dados e retorna o `int` correspondente ao `id` gerado.
   * `+ consultar() : List<Ocorrencia>` — Busca os registros armazenados e os converte em uma lista tipada de objetos (`List<Ocorrencia>`) para serem analisados pelo `Gestor`.
   * `+ atualizar(ocorrencia) : boolean` — Recebe uma `Ocorrencia` com dados modificados (como um novo `status`) e atualiza o registro no banco, retornando `true` em caso de sucesso.
-
----
-
-## 📁 Estrutura Sugerida de Pacotes (Java)
-
-Para refletir fielmente o diagrama em um projeto Java organizado, recomenda-se a seguinte estrutura de diretórios:
-
-```text
-src/
-└── br/com/sistemaocorrencias/
-    ├── model/
-    │   ├── Usuario.java
-    │   ├── Gestor.java
-    │   └── Ocorrencia.java
-    ├── dao/
-    │   └── OcorrenciaDAO.java
-    └── app/
-        └── Main.java
-```
-
-## 🛠️ Tecnologias Recomendadas
-* **Linguagem:** Java (JDK 17 ou superior)
-* **Persistência:** JDBC (Java Database Connectivity)
-* **Banco de Dados:** MySQL ou PostgreSQL
