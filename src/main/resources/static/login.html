@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanecaoSemApagao | Login</title>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <h1>CanecaoSemApagao</h1>
+
+        <nav class="navegacao">
+            <a href="index-teste.html">Início</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="area-login">
+
+            <h2>Acesse sua conta</h2>
+
+            <p>
+                Entre no sistema para registrar e acompanhar
+                problemas urbanos.
+            </p>
+
+            <form id="formLogin">
+
+                <div class="campo">
+                    <label for="email">E-mail:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha:</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao-principal">
+                    Entrar
+                </button>
+
+                <p id="mensagemLogin" role="alert"></p>
+
+            </form>
+
+            <a href="index-teste.html">Voltar para a página inicial</a>
+
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>CanecaoSemApagao — Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.getElementById("formLogin")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                document.getElementById("mensagemLogin").textContent =
+                    "A autenticação ainda precisa ser integrada ao sistema.";
+
+            });
+    </script>
+
+</body>
+</html>
