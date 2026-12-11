@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,6 +26,8 @@ public class OcorrenciaController {
     public OcorrenciaController() {
         this.ocorrenciaDAO = new OcorrenciaDAO();
     }
+
+    @CrossOrigin(origins = "*")
 
     @GetMapping
     public List<Ocorrencia> listar() throws SQLException {
@@ -53,4 +56,6 @@ public class OcorrenciaController {
     public ResponseEntity<Boolean> remover(@PathVariable int id) throws SQLException {
         return ResponseEntity.ok(ocorrenciaDAO.remover(id));
     }
+
+    
 }
