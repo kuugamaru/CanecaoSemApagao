@@ -18,7 +18,10 @@ public class AuthController {
 
     public AuthController() throws SQLException {
         this.usuarioDAO = new UsuarioDAO();
+
     }
+
+    @CrossOrigin(origins = "*")
 
     @PostMapping("/registrar")
     public ResponseEntity<?> registrar(@RequestBody Map<String, String> corpo) throws SQLException {
@@ -58,7 +61,9 @@ public class AuthController {
         }
 
         return ResponseEntity.ok(usuarioPublico(usuario.getId(), usuario.getNome(), usuario.getEmail()));
-    }
+    }   
+
+    
 
     private Map<String, Object> usuarioPublico(int id, String nome, String email) {
         return Map.of("id", id, "nome", nome, "email", email);
