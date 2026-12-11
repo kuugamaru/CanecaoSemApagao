@@ -1,48 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CanecaoSemApagao | Área do Usuário</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
     <header class="cabecalho">
         <h1>CanecaoSemApagao</h1>
-
         <nav class="navegacao">
-            <a href="index-teste.html">Início</a>
-            <a href="login.html">Sair</a>
+            <a href="index.html">Início</a>
+            <a href="#" id="btnSair">Sair</a>
         </nav>
     </header>
 
     <main class="painel-usuario">
-
         <section class="boas-vindas">
             <h2>Área do usuário</h2>
-            <p>
-                Registre problemas urbanos e acompanhe
-                as ocorrências cadastradas.
-            </p>
+            <p id="nomeUsuario">Carregando...</p>
+            <p>Registre problemas urbanos e acompanhe as ocorrências cadastradas.</p>
         </section>
 
         <section class="formulario-ocorrencia">
-
             <h2>Registrar ocorrência</h2>
 
             <form id="formOcorrencia">
-
                 <input type="hidden" id="id">
 
                 <div class="campo">
                     <label for="descricao">Descrição do problema:</label>
-                    <textarea
-                        id="descricao"
-                        rows="4"
-                        placeholder="Descreva o problema encontrado..."
-                        required
-                    ></textarea>
+                    <textarea id="descricao" rows="4" placeholder="Descreva o problema encontrado..." required></textarea>
                 </div>
 
                 <div class="campo">
@@ -58,12 +47,7 @@
 
                 <div class="campo">
                     <label for="endereco">Endereço:</label>
-                    <input
-                        type="text"
-                        id="endereco"
-                        placeholder="Informe o local do problema"
-                        required
-                    >
+                    <input type="text" id="endereco" placeholder="Informe o local do problema" required>
                 </div>
 
                 <div class="campo">
@@ -76,29 +60,16 @@
                     </select>
                 </div>
 
-                <button type="submit" id="btnEnviar">
-                    Cadastrar ocorrência
-                </button>
-
-                <button
-                    type="button"
-                    id="btnCancelar"
-                    hidden
-                >
-                    Cancelar edição
-                </button>
-
+                <button type="submit" id="btnEnviar">Cadastrar ocorrência</button>
+                <button type="button" id="btnCancelar" hidden>Cancelar edição</button>
             </form>
 
             <p id="mensagemErro" role="alert"></p>
             <p id="mensagemSucesso" role="status"></p>
-
         </section>
 
         <section class="lista-ocorrencias">
-
             <h2>Ocorrências cadastradas</h2>
-
             <div class="tabela-container">
                 <table>
                     <thead>
@@ -108,24 +79,20 @@
                             <th>Categoria</th>
                             <th>Endereço</th>
                             <th>Status</th>
+                            <th>Usuário</th>
                             <th>Ações</th>
                         </tr>
                     </thead>
-
-                    <tbody id="tabelaOcorrencias">
-                    </tbody>
+                    <tbody id="tabelaOcorrencias"></tbody>
                 </table>
             </div>
-
         </section>
-
     </main>
 
     <footer class="rodape">
         <p>CanecaoSemApagao — Participação cidadã por uma cidade melhor.</p>
     </footer>
 
-    <script src="js/ocorrencias.js" defer></script>
-
+    <script src="/js/ocorrencias.js" defer></script>
 </body>
 </html>

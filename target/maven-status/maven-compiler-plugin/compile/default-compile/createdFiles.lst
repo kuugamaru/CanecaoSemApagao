@@ -1,8 +1,9 @@
-models\Ocorrencia.class
 main.class
-dao\GestorDAO.class
 database\ConexaoBanco.class
+Controller\HomeController.class
+models\Usuario.class
+models\Ocorrencia.class
+dao\GestorDAO.class
 models\Gestor.class
 dao\OcorrenciaDAO.class
 dao\UsuarioDAO.class
-models\Usuario.class

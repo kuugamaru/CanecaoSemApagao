@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +16,8 @@ public class OcorrenciaDAO {
 
     // CREATE
     public int cadastrar(Ocorrencia ocorrencia) throws SQLException {
-        String sql = "INSERT INTO ocorrencias (descricao, categoria, endereco, status) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO ocorrencias (descricao, categoria, endereco, status, usuario_id) "
+                + "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection connection = ConexaoBanco.getConexao();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -23,6 +25,11 @@ public class OcorrenciaDAO {
             statement.setString(2, ocorrencia.getCategoria());
             statement.setString(3, ocorrencia.getEndereco());
             statement.setString(4, ocorrencia.getStatus());
+            if (ocorrencia.getUsuarioId() == null) {
+                statement.setNull(5, Types.INTEGER);
+            } else {
+                statement.setInt(5, ocorrencia.getUsuarioId());
+            }
             statement.executeUpdate();
 
             try (Statement idStatement = connection.createStatement();
@@ -37,19 +44,15 @@ public class OcorrenciaDAO {
 
     // READ - listar todos
     public List<Ocorrencia> consultar() throws SQLException {
-        String sql = "SELECT id, descricao, categoria, endereco, status FROM ocorrencias ORDER BY id";
+        String sql = "SELECT id, descricao, categoria, endereco, status, usuario_id "
+                + "FROM ocorrencias ORDER BY id";
         List<Ocorrencia> ocorrencias = new ArrayList<>();
 
         try (Connection connection = ConexaoBanco.getConexao();
                 Statement statement = connection.createStatement();
                 ResultSet resultSet = statement.executeQuery(sql)) {
             while (resultSet.next()) {
-                ocorrencias.add(new Ocorrencia(
-                        resultSet.getInt("id"),
-                        resultSet.getString("descricao"),
-                        resultSet.getString("categoria"),
-                        resultSet.getString("endereco"),
-                        resultSet.getString("status")));
+                ocorrencias.add(mapearOcorrencia(resultSet));
             }
         }
         return ocorrencias;
@@ -57,23 +60,31 @@ public class OcorrenciaDAO {
 
     // READ - buscar por ID
     public Ocorrencia consultarPorId(int id) throws SQLException {
-        String sql = "SELECT id, descricao, categoria, endereco, status FROM ocorrencias WHERE id = ?";
+        String sql = "SELECT id, descricao, categoria, endereco, status, usuario_id "
+                + "FROM ocorrencias WHERE id = ?";
 
         try (Connection connection = ConexaoBanco.getConexao();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, id);
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return new Ocorrencia(
-                            resultSet.getInt("id"),
-                            resultSet.getString("descricao"),
-                            resultSet.getString("categoria"),
-                            resultSet.getString("endereco"),
-                            resultSet.getString("status"));
+                    return mapearOcorrencia(resultSet);
                 }
             }
         }
         return null;
+    }
+
+    private Ocorrencia mapearOcorrencia(ResultSet resultSet) throws SQLException {
+        int usuarioId = resultSet.getInt("usuario_id");
+        Integer usuarioIdNulo = resultSet.wasNull() ? null : usuarioId;
+        return new Ocorrencia(
+                resultSet.getInt("id"),
+                resultSet.getString("descricao"),
+                resultSet.getString("categoria"),
+                resultSet.getString("endereco"),
+                resultSet.getString("status"),
+                usuarioIdNulo);
     }
 
     // UPDATE

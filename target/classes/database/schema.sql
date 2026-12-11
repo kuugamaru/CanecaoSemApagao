@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
-    email TEXT UNIQUE NOT NULL
+    email TEXT UNIQUE NOT NULL,
+    senha_hash TEXT
 );
 
 CREATE TABLE IF NOT EXISTS gestores (

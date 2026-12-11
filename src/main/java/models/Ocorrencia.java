@@ -6,6 +6,7 @@ public class Ocorrencia {
     private String categoria;
     private String endereco;
     private String status;
+    private Integer usuarioId;
 
     // Construtor vazio para criar ANTES de salvar no banco
     public Ocorrencia() {
@@ -19,6 +20,11 @@ public class Ocorrencia {
         this.categoria = categoria;
         this.endereco = endereco;
         this.status = status;
+    }
+
+    public Ocorrencia(int id, String descricao, String categoria, String endereco, String status, Integer usuarioId) {
+        this(id, descricao, categoria, endereco, status);
+        this.usuarioId = usuarioId;
     }
 
     public int getId() {
@@ -50,6 +56,12 @@ public class Ocorrencia {
         }
     public void setStatus(String status) { 
         this.status = status; 
+    }
+    public Integer getUsuarioId() {
+        return usuarioId;
+    }
+    public void setUsuarioId(Integer usuarioId) {
+        this.usuarioId = usuarioId;
     }
 
     @Override

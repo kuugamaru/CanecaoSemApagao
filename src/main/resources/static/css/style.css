@@ -1,4 +1,3 @@
-```css
 /* CONFIGURAÇÕES GERAIS */
 * {
     margin: 0;
@@ -20,6 +19,21 @@ header {
     text-align: center;
 }
 
+.navegacao {
+    margin-top: 10px;
+}
+
+.navegacao a {
+    color: #d4edda;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.navegacao a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
 main {
     width: 90%;
     max-width: 1000px;
@@ -30,13 +44,12 @@ h1, h2, h3 {
     margin-bottom: 15px;
 }
 
-/* LINKS E BOTÕES */
 a {
     text-decoration: none;
     color: #176b55;
 }
 
-button, .botao {
+button, .botao-principal {
     background-color: #176b55;
     color: white;
     border: none;
@@ -44,9 +57,10 @@ button, .botao {
     border-radius: 6px;
     cursor: pointer;
     margin: 5px;
+    font-size: 15px;
 }
 
-button:hover, .botao:hover {
+button:hover, .botao-principal:hover {
     background-color: #104c3d;
 }
 
@@ -59,10 +73,19 @@ form {
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
 input, select, textarea {
     width: 100%;
     padding: 11px;
-    margin: 8px 0 16px;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 15px;
@@ -89,10 +112,12 @@ th {
 /* MENSAGENS */
 #mensagemErro {
     color: #b42318;
+    font-weight: bold;
 }
 
 #mensagemSucesso {
     color: #176b55;
+    font-weight: bold;
 }
 
 /* RODAPÉ */
@@ -101,4 +126,59 @@ footer {
     padding: 20px;
     color: #666;
 }
-```
+
+/* ÁREA DE LOGIN */
+.area-login {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* APRESENTAÇÃO */
+.apresentacao {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.cartao {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* PAINEL DO USUÁRIO */
+.painel-usuario {
+    padding: 0 10px;
+}
+
+.boas-vindas {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.formulario-ocorrencia,
+.lista-ocorrencias {
+    margin-top: 30px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .navegacao a {
+        display: block;
+        margin: 5px 0;
+    }
+}

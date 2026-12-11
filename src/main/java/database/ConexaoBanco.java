@@ -56,8 +56,24 @@ public class ConexaoBanco {
                     }
                 }
             }
+            adicionarSenhaHashSeNecessario(connection);
         } catch (IOException e) {
             throw new SQLException("Não foi possível ler database/schema.sql.", e);
+        }
+    }
+
+    private static void adicionarSenhaHashSeNecessario(Connection connection) throws SQLException {
+        try (Statement statement = connection.createStatement();
+                var columns = statement.executeQuery("PRAGMA table_info(usuarios)")) {
+            while (columns.next()) {
+                if ("senha_hash".equalsIgnoreCase(columns.getString("name"))) {
+                    return;
+                }
+            }
+        }
+
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("ALTER TABLE usuarios ADD COLUMN senha_hash TEXT");
         }
     }
 }
