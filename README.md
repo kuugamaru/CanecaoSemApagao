@@ -1,79 +1,185 @@
-# 📋 Sistema de Gestão de Ocorrências
+# CanecãoSemApagão — Sistema de Gestão de Ocorrências
 
-Este projeto implementa um sistema em **Java** para o registro, análise e gerenciamento de ocorrências, estruturado sob os princípios da **Programação Orientada a Objetos (POO)** e o padrão arquitetural **DAO (Data Access Object)**.
+Este projeto implementa um sistema web completo para o registro, acompanhamento e gerenciamento de problemas urbanos (como iluminação pública, buracos e falta de água). 
 
----
-
-## 🎯 Objetivo e Visão Geral do Processo
-
-O sistema foi modelado para separar claramente as responsabilidades entre as **entidades de domínio** (regras e dados do negócio) e a **camada de persistência** (acesso e manipulação de dados). 
-
-O fluxo lógico para chegar ao resultado final (resolução de uma ocorrência) segue o seguinte processo:
-1. **Identificação e Registro:** Um `Usuario` identifica um problema e registra uma nova `Ocorrencia`.
-2. **Persistência Inicial:** A `Ocorrencia` é enviada para a camada `OcorrenciaDAO`, que realiza o cadastro no banco de dados e retorna um identificador único (`id`).
-3. **Triagem e Análise:** Um `Gestor`, vinculado a um setor específico, consulta as ocorrências pendentes por meio do DAO e realiza a análise técnica.
-4. **Atualização e Conclusão:** Após a análise, o `Gestor` altera o estado da demanda, e o `OcorrenciaDAO` persiste essa atualização no sistema, fechando o ciclo de vida da ocorrência.
+A aplicação utiliza **Java** com o framework **Spring Boot** para expor uma API REST, **SQLite** para persistência dos dados e **HTML/CSS/JavaScript** para a interface do usuário. O sistema possui autenticação, permitindo que cidadãos registrem problemas e acompanhem o status, enquanto gestores podem visualizar as demandas.
 
 ---
 
-## 🏗️ Arquitetura e Princípios Aplicados
+## Funcionalidades
 
-* **Encapsulamento (POO):** Todos os atributos das classes de modelo possuem visibilidade privada (`-`), garantindo a integridade dos dados e permitindo o acesso controlado apenas por meio de métodos públicos (`+`), como os *getters*.
-* **Abstração e Coesão (POO):** Cada classe representa um conceito único do mundo real com responsabilidades bem definidas, evitando acoplamento desnecessário.
-* **Padrão DAO (Data Access Object):** Isola toda a lógica de acesso a dados (SQL, conexões, etc.) na classe `OcorrenciaDAO`, permitindo que as regras de negócio evoluam independentemente da tecnologia de banco de dados utilizada.
+### Usuário (Cidadão)
+- **Cadastro e Login:** Criação de conta segura com hash de senha.
+- **Registro de Ocorrências:** Formulário para descrever problemas, escolher categoria e informar endereço.
+- **Acompanhamento:** Visualização de todas as ocorrências registradas e status atualizado em tempo real.
 
----
+### Gestor (Administrativo) (ainda a ser implementado)
+- **Triagem:** Visualização das ocorrências para análise.
+- **Atualização de Status:** Possibilidade de alterar o status da demanda (Aberta → Em Andamento → Resolvida).
 
-## 📦 Detalhamento das Classes (Tópicos)
-
-Abaixo está o detalhamento de cada classe presente no diagrama UML e seu papel no processo do sistema:
-
-### 1. `Usuario` (Entidade de Domínio)
-Representa o cidadão ou solicitante que origina a demanda no sistema.
-* **Finalidade no Processo:** É o ponto de partida do fluxo. Sem a ação de registro do usuário, não há demanda a ser tratada.
-* **Relacionamento:** Possui uma associação `1` para `0..*` (*registra*) com `Ocorrencia`, indicando que um usuário pode registrar zero ou várias ocorrências.
-* **Atributos:**
-  * `- id : int` — Identificador único do usuário.
-  * `- nome : String` — Nome completo do solicitante.
-  * `- email : String` — Contato eletrônico para notificações.
-* **Métodos:**
-  * `+ getId()`, `+ getNome()`, `+ getEmail()` — Métodos de acesso para leitura segura dos dados encapsulados.
+### Sistema
+- **API REST:** Comunicação eficiente entre o frontend (HTML/JS) e o backend (Java).
+- **Banco de Dados Relacional:** Persistência robusta com chaves estrangeiras e integridade referencial.
+- **Interface Responsiva:** Design limpo e adaptável para diferentes dispositivos.
 
 ---
 
-### 2. `Gestor` (Entidade de Domínio / Ator Administrativo)
-Representa o agente administrativo ou técnico responsável por avaliar e dar andamento às demandas registradas.
-* **Finalidade no Processo:** Atua na etapa intermediária e final, garantindo que as ocorrências sejam direcionadas ao setor correto e tenham seu progresso atualizado.
-* **Relacionamento:** Possui uma associação `1` para `0..*` (*gerencia*) com `Ocorrencia`, indicando que um gestor pode administrar múltiplas ocorrências.
-* **Atributos:**
-  * `- id : int` — Identificador único do gestor.
-  * `- nome : String` — Nome do responsável.
-  * `- setorResponsavel : String` — Departamento ou área de atuação (ex.: Infraestrutura, Saúde, Segurança).
-* **Métodos:**
-  * `+ analisarOcorrencia()` — Representa a regra de negócio de avaliação da viabilidade e prioridade da demanda.
-  * `+ atualizarStatus()` — Método responsável por modificar o estágio atual da ocorrência (ex.: *Aberta* $\rightarrow$ *Em Análise* $\rightarrow$ *Concluída*).
+## Tecnologias e Dependências
+
+Para rodar o projeto, você precisará instalar:
+
+1. **JDK 17 ou superior** (Java Development Kit) — *Obrigatório*
+2. **Apache Maven 3.6+** — *Para gerenciar dependências e compilar*
+3. **Driver JDBC SQLite** — *Incluído automaticamente pelo Maven*
+4. **Biblioteca BCrypt** — *Para criptografia de senhas (incluída no `pom.xml`)*
 
 ---
 
-### 3. `Ocorrencia` (Entidade Central de Negócio)
-É o objeto principal que trafega por todas as camadas do sistema, centralizando as informações do problema relatado.
-* **Finalidade no Processo:** Serve como o elo entre o `Usuario` (quem pede), o `Gestor` (quem resolve) e o `OcorrenciaDAO` (onde fica salvo).
-* **Atributos:**
-  * `- id : int` — Código único gerado no momento do cadastro.
-  * `- descricao : String` — Detalhamento do problema ocorrido.
-  * `- categoria : String` — Classificação do tipo de ocorrência.
-  * `- endereco : String` — Localização geográfica ou física do ocorrido.
-  * `- status : String` — Estado atual do atendimento.
-* **Métodos:**
-  * `+ getId()`, `+ getDescricao()`, `+ getCategoria()`, `+ getEndereco()`, `+ getStatus()` — Fornecem acesso controlado aos estados do objeto para exibição ou persistência.
+# Arquitetura das Camadas
+O projeto segue o padrão MVC (Model-View-Controller) com a camada DAO, separando claramente o que é lógica de negócio, dados e interface:
+
+- Modelos (models)
+São as classes que representam os dados do sistema. Elas mapeiam as tabelas do banco de dados para objetos Java:
+
+Usuario: Dados do cidadão (nome, email, senha criptografada).
+Gestor: Dados do administrador (nome, setor responsável).
+Ocorrencia: Dados do problema (descrição, categoria, endereço, status e usuário responsável).
+- DAOs (dao)
+São as classes que falam diretamente com o banco de dados. Elas realizam as operações CRUD (Create, Read, Update, Delete):
+
+UsuarioDAO, GestorDAO, OcorrenciaDAO: Cada um cuida de salvar, buscar, atualizar e excluir os registros do seu respectivo modelo no banco SQLite.
+- Controllers (controller)
+São os "porteiros" da aplicação. Eles recebem as requisições da internet (HTML/JS) e chamam os DAOs para fazer o trabalho:
+
+HomeController: Mostra a página inicial.
+AuthController: Cuida do registro de contas e verificação de login (autenticação).
+OcorrenciaController, UsuarioController, GestorController: Expor as listas e cadastros para que o HTML consiga mostrar os dados na tela.
+- Serviço deAuth (service)
+AuthService: Classe dedicada à segurança. Ela é responsável por transformar a senha digitada em um código ilegível (hash) antes de salvar, garantindo que senhas nunca fiquem salvas em texto puro no banco de dados.
 
 ---
 
-### 4. `OcorrenciaDAO` (Camada de Persistência)
-Classe especializada na comunicação entre a aplicação Java e a fonte de dados (Banco de Dados Relacional, Arquivo, etc.).
-* **Finalidade no Processo:** Garante que as ações realizadas em memória pelos usuários e gestores sejam permanentemente armazenadas e recuperáveis.
-* **Relacionamento:** Possui uma dependência direta (*acessa dados*) com a classe `Ocorrencia`, manipulando instâncias desse objeto.
-* **Métodos (Operações CRUD):**
-  * `+ cadastrar(ocorrencia) : int` — Recebe um objeto `Ocorrencia`, insere no banco de dados e retorna o `int` correspondente ao `id` gerado.
-  * `+ consultar() : List<Ocorrencia>` — Busca os registros armazenados e os converte em uma lista tipada de objetos (`List<Ocorrencia>`) para serem analisados pelo `Gestor`.
-  * `+ atualizar(ocorrencia) : boolean` — Recebe uma `Ocorrencia` com dados modificados (como um novo `status`) e atualiza o registro no banco, retornando `true` em caso de sucesso.
+## Instalação
+
+### 1. Clonar o repositório
+```bash
+git clone https://github.com/seu-usuario/gestao-ocorrencias.git
+cd gestao-ocorrencias
+```
+
+### 2. Verificar dependências
+O projeto utiliza Maven. As dependências estão definidas no arquivo `pom.xml`:
+- `spring-boot-starter-web`
+- `sqlite-jdbc`
+- `jbcrypt`
+
+O Maven baixará automaticamente tudo que é necessário na primeira compilação.
+
+---
+
+## Como Rodar o Projeto
+
+### Passo 1: Compilar o projeto
+No terminal, na raiz do projeto, execute:
+```bash
+mvn clean compile
+```
+*(Isso garante que não há erros de sintaxe antes de iniciar)*
+
+### Passo 2: Iniciar o servidor
+Rode o comando abaixo para iniciar o Spring Boot:
+```bash
+mvn spring-boot:run
+```
+
+O servidor iniciará automaticamente em:
+- **URL Local:** `http://localhost:8080`
+- **Banco de Dados:** O arquivo `database/ocorrencias.db` será criado automaticamente na primeira execução.
+
+### Passo 3: Acessar o sistema
+Abra seu navegador e acesse:
+- **Página Inicial:** `http://localhost:8080`
+- **Login:** `http://localhost:8080/login.html`
+- **Registro:** `http://localhost:8080/registrar.html`
+
+---
+
+## Acessando pela Rede Local (Intranet)
+
+Para permitir que outros computadores na mesma rede Wi-Fi acessem o sistema:
+
+1. **Descubra o IP do seu PC:**
+   - No terminal (CMD ou PowerShell), execute:
+     ```cmd
+     ipconfig
+     ```
+   - Procure por "Endereço IPv4" (ex: `192.168.1.50`).
+
+2. **Configurar o Spring Boot:**
+   - O arquivo `src/main/resources/application.properties` já deve conter:
+     ```properties
+     server.address=0.0.0.0
+     server.port=8080
+     ```
+
+3. **Liberar a porta no Firewall (Windows):**
+   - Abra o PowerShell como **Administrador** e execute:
+     ```powershell
+     netsh advfirewall firewall add rule name="Spring Boot 8080" dir=in action=allow protocol=TCP localport=8080
+     ```
+
+4. **Acesso:**
+   - Outros dispositivos na mesma rede podem acessar via:
+     ```
+     http://192.168.1.50:8080
+     ```
+   *(Substitua `192.168.1.50` pelo IP do seu computador)*
+
+---
+
+## Estrutura do Projeto
+
+```
+src/main/java/com/seuprojeto/
+├── Application.java          # Ponto de entrada do Spring Boot
+├── controller/               # Controladores REST (recebem requisições HTTP)
+│   ├── HomeController.java
+│   ├── AuthController.java   # Login e Registro
+│   ├── OcorrenciaController.java
+│   ├── UsuarioController.java
+│   └── GestorController.java
+├── dao/                      # Acesso ao banco de dados
+│   ├── OcorrenciaDAO.java
+│   ├── UsuarioDAO.java
+│   └── GestorDAO.java
+├── models/                   # Entidades de domínio
+│   ├── Ocorrencia.java
+│   ├── Usuario.java
+│   └── Gestor.java
+├── service/                  # Lógica de negócio (ex: hash de senha)
+│   └── AuthService.java
+└── database/
+    └── ConexaoBanco.java     # Gerenciamento de conexão com SQLite
+
+src/main/resources/
+├── static/                   # Arquivos estáticos (HTML, CSS, JS)
+│   ├── index.html
+│   ├── login.html
+│   ├── registrar.html
+│   ├── usuario.html
+│   ├── styles.css
+│   └── js/ocorrencias.js
+└── database/schema.sql       # Criação das tabelas
+```
+
+---
+
+## Licença
+
+Este projeto é de uso educacional e pode ser modificado livremente.
+
+--- 
+
+### Dicas de Uso
+- **Resetar o banco:** Para começar do zero, delete o arquivo `database/ocorrencias.db` e reinicie o Spring Boot.
+- **Erros de compilação:** Se aparecer algum erro ao rodar, execute `mvn clean install` para forçar uma recompilação completa.
